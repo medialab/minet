@@ -153,7 +153,7 @@ def run(name: str, version: str, commands: List, args: Optional[str] = None):
         target = get_subparser(subparser_index, cli_args.subcommand)
 
         if target is None:
-            die('Unknow command "%s"' % " ".join(cli_args.subcommand))
+            die('Unknown command "%s"' % " ".join(cli_args.subcommand))
         else:
             target.print_help()
 
