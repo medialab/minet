@@ -33,5 +33,5 @@ typing_extensions>=4.3; python_version < '3.11'
 twitter==2.0a2
 twitwi==0.25.0
 ural==1.5.0
-urllib3==1.26.16
+urllib3==1.26.19
 websockets==13.1
