@@ -1,4 +1,4 @@
-from typing import Optional, List
+from typing import Optional, List, Literal
 
 from casanova import TabularRecord
 from dataclasses import dataclass
@@ -14,6 +14,9 @@ def get_int(item, key) -> Optional[int]:
         return int(nb)
 
     return None
+
+
+YouTubeItemType = Literal["video", "channel"]
 
 
 @dataclass

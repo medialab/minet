@@ -8,6 +8,7 @@ from minet.youtube.constants import (
     YOUTUBE_API_MAX_COMMENTS_PER_CALL,
     YOUTUBE_API_DEFAULT_SEARCH_ORDER,
 )
+from minet.youtube.types import YouTubeItemType
 
 
 class YouTubeAPIURLFormatter(URLFormatter):
@@ -60,6 +61,7 @@ class YouTubeAPIURLFormatter(URLFormatter):
         query: str,
         order: str = YOUTUBE_API_DEFAULT_SEARCH_ORDER,
         token: Optional[str] = None,
+        item_type: YouTubeItemType = "video"
     ) -> str:
         return self.format(
             path="search",
@@ -67,7 +69,7 @@ class YouTubeAPIURLFormatter(URLFormatter):
                 "part": "snippet",
                 "maxResults": YOUTUBE_API_MAX_VIDEOS_PER_CALL,
                 "q": query,
-                "type": "video",
+                "type": item_type,
                 "order": order,
                 "pageToken": token,
             },
