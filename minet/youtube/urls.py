@@ -61,7 +61,7 @@ class YouTubeAPIURLFormatter(URLFormatter):
         query: str,
         order: str = YOUTUBE_API_DEFAULT_SEARCH_ORDER,
         token: Optional[str] = None,
-        item_type: YouTubeItemType = "video"
+        item_type: YouTubeItemType = "video",
     ) -> str:
         return self.format(
             path="search",

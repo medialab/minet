@@ -51,6 +51,7 @@ from minet.youtube.types import (
     YouTubeComment,
     YouTubePlaylistVideoSnippet,
     YouTubeChannel,
+    YouTubeChannelSnippet,
 )
 from minet.youtube.scraper import YouTubeScraper
 
@@ -294,6 +295,38 @@ class YouTubeAPIClient:
                 for item in result["items"]:
                     if not raw:
                         item = YouTubeVideoSnippet.from_payload(item)
+
+                    yield item
+
+                if token is None or len(result["items"]) == 0:
+                    break
+
+        return generator()
+
+    def search_channels(
+        self,
+        query: str,
+        order: str = YOUTUBE_API_DEFAULT_SEARCH_ORDER,
+        raw: bool = False,
+    ) -> Iterator[YouTubeChannelSnippet]:
+        if order not in YOUTUBE_API_SEARCH_ORDERS:
+            raise TypeError('unknown search order "%s"' % order)
+
+        def generator():
+            token = None
+
+            while True:
+                url = self.url_formatter.search(
+                    query, order=order, token=token, item_type="channel"
+                )
+
+                result = self.request_json(url)
+
+                token = result.get("nextPageToken")
+
+                for item in result["items"]:
+                    if not raw:
+                        item = YouTubeChannelSnippet.from_payload(item)
 
                     yield item
 

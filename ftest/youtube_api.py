@@ -1,3 +1,5 @@
+from itertools import islice
+
 from minet.cli.utils import get_rcfile
 from minet.cli.console import console
 from minet.youtube import YouTubeAPIClient
@@ -7,6 +9,6 @@ assert config is not None
 
 client = YouTubeAPIClient(config["youtube"]["key"])
 console.print(
-    client.video("https://www.youtube.com/watch?v=auPMtIFJGsQ", raw=False),
+    list(islice(client.search_channels("test", raw=False), 10)),
     highlight=True,
 )

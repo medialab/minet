@@ -246,3 +246,24 @@ class YouTubeChannel(TabularRecord):
             getpath(branding_settings, ["channel", "unsubscribedTrailer"]),
             getpath(branding_settings, ["image", "bannerExternalUrl"]),
         )
+
+
+@dataclass
+class YouTubeChannelSnippet(TabularRecord):
+    channel_id: str
+    title: str
+    description: str
+    published_at: str
+    thumbnail: str
+
+    @classmethod
+    def from_payload(cls, payload) -> "YouTubeChannelSnippet":
+        snippet = payload.get("snippet")
+
+        return YouTubeChannelSnippet(
+            snippet.get("channelId"),
+            snippet.get("title"),
+            snippet.get("description"),
+            snippet.get("publishedAt"),
+            getpath(snippet, ["thumbnails", "high", "url"]),
+        )
