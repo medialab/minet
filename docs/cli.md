@@ -5558,7 +5558,7 @@ Optional Arguments:
                                 MINET_TIKTOK_API_KEY env variable.
   --max-date MAX_DATE           The end of the time range during which the
                                 commercial contents were published. Defaults to
-                                `2026-02-11`.
+                                `2026-12-09`.
   --min-date MIN_DATE           Needs to be after October 1st, 2022. Defaults to
                                 `2022-10-01`.
   --secret SECRET               Tiktok API identification secret. Can also be
@@ -5616,7 +5616,7 @@ Optional Arguments:
                                 MINET_TIKTOK_API_KEY env variable.
   --max-date MAX_DATE           The end of the time range during which the
                                 commercial contents were published. Defaults to
-                                `20260210`.
+                                `20261208`.
   --min-date MIN_DATE           Needs to be after October 1st, 2022. Defaults to
                                 `20221001`.
   --secret SECRET               Tiktok API identification secret. Can also be
@@ -8099,7 +8099,7 @@ how to use the command with a CSV file?
 ```
 Usage: minet youtube search [-h] [-l LIMIT] [--silent]
                             [--refresh-per-second REFRESH_PER_SECOND]
-                            [--simple-progress]
+                            [--simple-progress] [--channels]
                             [--order {date,rating,relevance,title,videoCount,viewCount}]
                             [-k KEY] [--rcfile RCFILE] [-i INPUT]
                             [--explode EXPLODE] [-s SELECT] [--total TOTAL]
@@ -8108,7 +8108,7 @@ Usage: minet youtube search [-h] [-l LIMIT] [--silent]
 
 # YouTube search
 
-Search videos using the YouTube API.
+Search videos or channels using the YouTube API.
 
 Note that, even if undocumented, the API will never return
 more than approx. 500 videos for a given query.
@@ -8118,6 +8118,7 @@ Positional Arguments:
                                 column containing queries when using -i/--input.
 
 Optional Arguments:
+  --channels                    Whether to search channels instead of videos.
   -k, --key KEY                 YouTube API Data dashboard API key. Can be used
                                 more than once. Can also be configured in a
                                 .minetrc file as "youtube.key" or read from the
