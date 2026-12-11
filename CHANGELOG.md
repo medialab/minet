@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.2.2
+
+*Features*
+
+- Adding `minet youtube search --channels`.
+
 ## 4.2.1
 
 *Fixes*
