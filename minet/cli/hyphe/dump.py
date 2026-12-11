@@ -54,7 +54,7 @@ def action(cli_args):
     counts = corpus.count(statuses=cli_args.statuses)
 
     # Then we fetch webentities
-    webentities_file = open(webentities_output_path, "w", encoding="utf-8")
+    webentities_file = open(webentities_output_path, "w", encoding="utf-8", newline="")
     webentities_writer = csv.writer(webentities_file)
     webentities_writer.writerow(WEBENTITY_CSV_HEADERS)
 
@@ -71,7 +71,7 @@ def action(cli_args):
         webentities_file.close()
 
     # Finally we paginate pages
-    pages_file = open(pages_output_path, "w", encoding="utf-8")
+    pages_file = open(pages_output_path, "w", encoding="utf-8", newline="")
     pages_writer = csv.writer(pages_file)
     pages_writer.writerow(
         PAGE_CSV_HEADERS + (ADDITIONAL_PAGE_HEADERS if cli_args.body else [])
